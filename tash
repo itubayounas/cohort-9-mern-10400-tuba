@@ -1,0 +1,26 @@
+[1mdiff --git a/backend/src/server.js b/backend/src/server.js[m
+[1mindex b2da2b3..ed82aa4 100644[m
+[1m--- a/backend/src/server.js[m
+[1m+++ b/backend/src/server.js[m
+[36m@@ -21,17 +21,17 @@[m [mconst startServer = async () => {[m
+   try {[m
+     await sequelize.authenticate();[m
+ [m
+[31m-    console.log("✅ MySQL Database Connected Successfully");[m
+[32m+[m[32m    console.log(" MySQL Database Connected Successfully");[m
+ [m
+     await sequelize.sync({ alter: true });[m
+ [m
+[31m-    console.log("✅ Database synchronized successfully");[m
+[32m+[m[32m    console.log("Database synchronized successfully");[m
+ [m
+     app.listen(PORT, () => {[m
+[31m-      console.log(`🚀 Server running on http://localhost:${PORT}`);[m
+[32m+[m[32m      console.log(`Server running on http://localhost:${PORT}`);[m
+     });[m
+   } catch (error) {[m
+[31m-    console.error("❌ Database Connection Failed");[m
+[32m+[m[32m    console.error("Database Connection Failed");[m
+     console.error(error.message);[m
+   }[m
+ };[m

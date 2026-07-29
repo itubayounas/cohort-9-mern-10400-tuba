@@ -28,18 +28,19 @@ const startServer = async () => {
   try {
     await sequelize.authenticate();
 
-    console.log("✅ MySQL Database Connected Successfully");
+    console.log(" MySQL Database Connected Successfully");
 
-    await sequelize.sync({ alter: true });
+    await sequelize.sync();
 
-    console.log("✅ Database synchronized successfully");
+    console.log("Database synchronized successfully");
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`Server running on http://localhost:${PORT}`);
     });
   } catch (error) {
-    console.error("❌ Database Connection Failed");
+    console.error("Database Connection Failed");
     console.error(error.message);
+     process.exit(1);
   }
 };
 

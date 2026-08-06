@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import authRouter from "./routes/authRoutes.js";
+import noteRouter from "./routes/noteRoutes.js";
 
 const app = express();
 
@@ -9,12 +11,6 @@ app.use(cors());
 app.use(helmet());
 app.use(express.json());
 
-// Test Route
-app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Welcome to Notes App API 🚀"
-  });
-});
-
+app.use("/api/auth", authRouter);
+app.use("/api/notes", noteRouter);
 export default app;

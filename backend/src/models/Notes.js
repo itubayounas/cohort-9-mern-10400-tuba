@@ -1,7 +1,6 @@
 import { DataTypes } from "sequelize";
 import sequelize from "../config/database.js";
 
-
 const Note = sequelize.define(
   "Note",
   {
@@ -25,6 +24,11 @@ const Note = sequelize.define(
       validate: {
         notEmpty: true,
       },
+    },
+
+    userId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
   },
   {
